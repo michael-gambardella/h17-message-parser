@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: hl7_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-hl7user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hl7pass}
+      POSTGRES_DB: ${POSTGRES_DB:-hl7db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - hl7_pgdata:/var/lib/postgresql/data
+      - ./scripts/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-hl7user} -d ${POSTGRES_DB:-hl7db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hl7_pgdata:
+    driver: local

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pip install:*)",
+      "Bash(python -m pytest tests/ -x --no-header -q --no-cov)",
+      "Bash(python -m pytest tests/ --no-header -q --no-cov)",
+      "Bash(python -m pytest tests/test_parser.py --no-header -q --no-cov)",
+      "Bash(python -c \":*)",
+      "Bash(python -m pytest tests/ --no-header --no-cov -q --tb=no)",
+      "Bash(pip show:*)",
+      "Bash(python -m pytest tests/ -q --no-cov)"
+    ]
+  }
+}
